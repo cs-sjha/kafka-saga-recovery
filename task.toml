@@ -1,0 +1,44 @@
+#harbor-canary 7c0ea23920bc27d83a930c02e1511413
+
+# Project Thanos — recover distributed saga state from partial Kafka logs.
+schema_version = "1.1"
+artifacts = ["/app/out/recovery.json"]
+
+[task]
+name = "thanos/saga-recovery"
+description = """A distributed saga platform lost its in-memory state during a production incident.
+Recover the final state of every order saga from the raw Kafka partition logs in /app/data and write
+the deterministic recovery artifact to /app/out/recovery.json. Grading compares the artifact
+byte-for-byte with the expected recovery; the algorithm is fully specified in /app/spec/events.md."""
+
+[metadata]
+author_name = "Saurabh"
+author_email = "saurabh2885j@gmail.com"
+author_organization = "Saurabh"
+category = "Systems"
+tags = ["kafka", "saga", "distributed-systems", "event-sourcing", "data-recovery"]
+expert_time_estimate_hours = 3
+difficulty_explanation = """The core difficulty is reconstructing a deterministic, byte-exact ground truth from deliberately lossy distributed logs. The four topic logs (orders, payments, shipping, inventory) only become coherent once correlated per saga, yet each has been shaped by Kafka mechanics that destroy or fragment information: producer-epoch fencing requires discarding events from fenced producers at the offset boundary even when their payloads look valid; log compaction removes older records so later events can reference entities that no longer exist, creating dangling causality; aborted transactions leave schema-valid but semantically void records; and partition holes make some causal gaps unrecoverable by design, forcing those sagas to be classified as ambiguous rather than guessed. Reconstructing the true state therefore hinges on getting the exact discard-precedence ordering and the saga lifecycle state machine right — mapping surviving events to statuses (CONFIRMED, COMPENSATED, etc.), anomalies, and blocked-on reasons — and then emitting a sorted artifact with no nondeterminism. The data is entirely synthetic, generated from a hand-designed ground-truth simulation so that every Kafka behaviour above is exercised in a controlled, realistic way. In production this is the everyday work of platform and back-end engineers who operate event-sourced, saga-based transaction systems and must rebuild in-memory state after an incident."""
+solution_explanation = """The reference solution treats recovery as a deterministic replay pipeline. First, all four topic logs are parsed and correlated by saga id into per-saga event streams. Second, a fixed precedence-ordered set of discard rules removes records that the Kafka platform would treat as void (invalid schema, aborted transactions, events from fenced producer epochs); the ordering of these rules is the critical insight because overlapping conditions must resolve consistently. Third, each saga's surviving events are replayed through a small state machine that implements the saga lifecycle and yields a final status (CONFIRMED, COMPENSATED, etc.), while compaction holes and dangling causal references are detected during replay and surfaced as anomalies or ambiguous outcomes rather than guessed. Finally the results are emitted in sorted, schema-fixed JSON. The key insight is that every rule is a pure function of the data, so recovery is exact: implement the precedence and state machine once, and the output is reproducible bit-for-bit."""
+verification_explanation = """Verification is a deterministic byte-for-byte comparison. tests/generator.py builds the world from a fixed seed and, using the same algorithm as the reference solution (tests/oracle.py, identical to solution/reference/recover.py), produces the expected artifact tests/expected/recovery.json together with the log data. The verifier image runs tests/test.sh, which executes tests/verifier.py to compare the agent's /app/out/recovery.json against the expected artifact and writes 1 or 0 to /logs/verifier/reward.txt. Because the expected artifact is a pure deterministic function of the log files and the artifact schema is fully fixed, exact equality is both necessary and sufficient — no tolerances, thresholds, or fuzzy matching are required. The single expected artifact already exercises every edge case the generator can craft (fencing, aborted transactions, compaction holes, anomalies, invalid records), so one comparison covers the whole behavioral surface."""
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

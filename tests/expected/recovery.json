@@ -1,0 +1,4591 @@
+{
+  "recovered_sagas": [
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "ABORTED_TXN_DROPPED"
+      ],
+      "blocked_on": "payment.authorized",
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-A1",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A1",
+            "order_id": "ORD-A1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-A1-0185",
+          "idem_key": null,
+          "offset": 13,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260787722
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-A1-0186",
+          "reason": "ABORTED_TRANSACTION"
+        },
+        {
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-A1-0187",
+          "reason": "ABORTED_TRANSACTION"
+        },
+        {
+          "event": "payment.captured",
+          "event_id": "evt-ORD-A1-0188",
+          "reason": "ABORTED_TRANSACTION"
+        }
+      ],
+      "saga_id": "ORD-A1",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "ABORTED_TXN_DROPPED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-A2",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-A2",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-A2",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-A2",
+          "state": "cancelled"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-A2-0189",
+          "idem_key": null,
+          "offset": 21,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260791630
+        },
+        {
+          "caused_by": "evt-ORD-A2-0189",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "method": "card",
+            "order_id": "ORD-A2",
+            "payment_id": "pay-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-A2-0190",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260792607
+        },
+        {
+          "caused_by": "evt-ORD-A2-0190",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "hold_id": "hold-ORD-A2",
+            "order_id": "ORD-A2",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-A2-0191",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 6,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260793584
+        },
+        {
+          "caused_by": "evt-ORD-A2-0191",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2",
+            "payment_id": "pay-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-A2-0192",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260794561
+        },
+        {
+          "caused_by": "evt-ORD-A2-0192",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2",
+            "shipment_id": "shp-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-A2-0193",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260795538
+        },
+        {
+          "caused_by": "evt-ORD-A2-0192",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2",
+            "reason": "label_error",
+            "shipment_id": "shp-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "shipment.failed",
+          "event_id": "evt-ORD-A2-0194",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260796515
+        },
+        {
+          "caused_by": "evt-ORD-A2-0194",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2",
+            "payment_id": "pay-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-A2-0195",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260797492
+        },
+        {
+          "caused_by": "evt-ORD-A2-0195",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "hold_id": "hold-ORD-A2",
+            "order_id": "ORD-A2"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-A2-0196",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 6,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260798469
+        },
+        {
+          "caused_by": "evt-ORD-A2-0196",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-A2",
+            "order_id": "ORD-A2",
+            "shipment_id": "shp-ORD-A2"
+          },
+          "epoch": 0,
+          "event": "shipment.cancelled",
+          "event_id": "evt-ORD-A2-0197",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260799446
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-A2-0198",
+          "reason": "ABORTED_TRANSACTION"
+        }
+      ],
+      "saga_id": "ORD-A2",
+      "status": "COMPENSATING"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-C1a",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-C1a",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-C1a",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-C1a",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1a",
+            "order_id": "ORD-C1a"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-C1a-0140",
+          "idem_key": null,
+          "offset": 13,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260743757
+        },
+        {
+          "caused_by": "evt-ORD-C1a-0140",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1a",
+            "method": "card",
+            "order_id": "ORD-C1a",
+            "payment_id": "pay-ORD-C1a"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-C1a-0141",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260744734
+        },
+        {
+          "caused_by": "evt-ORD-C1a-0141",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1a",
+            "hold_id": "hold-ORD-C1a",
+            "order_id": "ORD-C1a",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-C1a-0142",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260745711
+        },
+        {
+          "caused_by": "evt-ORD-C1a-0142",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1a",
+            "order_id": "ORD-C1a",
+            "payment_id": "pay-ORD-C1a"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-C1a-0143",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260746688
+        },
+        {
+          "caused_by": "evt-ORD-C1a-0143",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-C1a",
+            "order_id": "ORD-C1a",
+            "shipment_id": "shp-ORD-C1a"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-C1a-0144",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260747665
+        },
+        {
+          "caused_by": "evt-ORD-C1a-0144",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-C1a",
+            "order_id": "ORD-C1a"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-C1a-0145",
+          "idem_key": null,
+          "offset": 14,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260748642
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-C1a",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-C1b",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-C1b",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-C1b",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-C1b",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1b",
+            "order_id": "ORD-C1b"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-C1b-0146",
+          "idem_key": null,
+          "offset": 15,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260749619
+        },
+        {
+          "caused_by": "evt-ORD-C1b-0146",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1b",
+            "method": "card",
+            "order_id": "ORD-C1b",
+            "payment_id": "pay-ORD-C1b"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-C1b-0147",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260750596
+        },
+        {
+          "caused_by": "evt-ORD-C1b-0147",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1b",
+            "hold_id": "hold-ORD-C1b",
+            "order_id": "ORD-C1b",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-C1b-0148",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260751573
+        },
+        {
+          "caused_by": "evt-ORD-C1b-0148",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C1b",
+            "order_id": "ORD-C1b",
+            "payment_id": "pay-ORD-C1b"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-C1b-0149",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260752550
+        },
+        {
+          "caused_by": "evt-ORD-C1b-0149",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-C1b",
+            "order_id": "ORD-C1b",
+            "shipment_id": "shp-ORD-C1b"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-C1b-0150",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260753527
+        },
+        {
+          "caused_by": "evt-ORD-C1b-0150",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-C1b",
+            "order_id": "ORD-C1b"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-C1b-0151",
+          "idem_key": null,
+          "offset": 16,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260754504
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-C1b",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "COMPACTION_HOLE",
+        "DUPLICATE_SUPERSEDED",
+        "LATE_RETRY_IGNORED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-C2",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-C2",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-C2",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-C2",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "evt-ORD-C2-0152",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C2",
+            "method": "card",
+            "order_id": "ORD-C2",
+            "payment_id": "pay-ORD-C2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-C2-0154",
+          "idem_key": "pay-idem-ORD-C2",
+          "offset": 9,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260757435
+        },
+        {
+          "caused_by": "evt-ORD-C2-0154",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C2",
+            "hold_id": "hold-ORD-C2",
+            "order_id": "ORD-C2",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-C2-0155",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260758412
+        },
+        {
+          "caused_by": "evt-ORD-C2-0155",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C2",
+            "order_id": "ORD-C2",
+            "payment_id": "pay-ORD-C2"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-C2-0156",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260759389
+        },
+        {
+          "caused_by": "evt-ORD-C2-0156",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-C2",
+            "order_id": "ORD-C2",
+            "shipment_id": "shp-ORD-C2"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-C2-0157",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260760366
+        },
+        {
+          "caused_by": "evt-ORD-C2-0157",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-C2",
+            "order_id": "ORD-C2"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-C2-0158",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260761343
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-C2-0153",
+          "reason": "IDEMPOTENCY_SUPERSEDED"
+        },
+        {
+          "event": "payment.captured",
+          "event_id": "evt-ORD-C2-0159",
+          "reason": "LATE_RETRY"
+        }
+      ],
+      "saga_id": "ORD-C2",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "DUPLICATE_SUPERSEDED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-C3",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-C3",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-C3",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-C3",
+          "state": "cancelled"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-C3-0160",
+          "idem_key": null,
+          "offset": 17,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260763297
+        },
+        {
+          "caused_by": "evt-ORD-C3-0160",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "method": "card",
+            "order_id": "ORD-C3",
+            "payment_id": "pay-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-C3-0161",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 2,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260764274
+        },
+        {
+          "caused_by": "evt-ORD-C3-0161",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "hold_id": "hold-ORD-C3",
+            "order_id": "ORD-C3",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-C3-0162",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260765251
+        },
+        {
+          "caused_by": "evt-ORD-C3-0162",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "payment_id": "pay-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-C3-0163",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 2,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260766228
+        },
+        {
+          "caused_by": "evt-ORD-C3-0163",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "shipment_id": "shp-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-C3-0164",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260767205
+        },
+        {
+          "caused_by": "evt-ORD-C3-0163",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "reason": "label_error",
+            "shipment_id": "shp-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "shipment.failed",
+          "event_id": "evt-ORD-C3-0165",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260768182
+        },
+        {
+          "caused_by": "evt-ORD-C3-0165",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "payment_id": "pay-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-C3-0166",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 2,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260769159
+        },
+        {
+          "caused_by": "evt-ORD-C3-0166",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "hold_id": "hold-ORD-C3",
+            "order_id": "ORD-C3"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-C3-0167",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260770136
+        },
+        {
+          "caused_by": "evt-ORD-C3-0167",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "shipment_id": "shp-ORD-C3"
+          },
+          "epoch": 0,
+          "event": "shipment.cancelled",
+          "event_id": "evt-ORD-C3-0168",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260771113
+        },
+        {
+          "caused_by": "evt-ORD-C3-0165",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-C3",
+            "order_id": "ORD-C3",
+            "reason": "shipment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-C3-0169",
+          "idem_key": null,
+          "offset": 18,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260772090
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-C3-0170",
+          "reason": "COMPENSATION_PRECEDENCE"
+        },
+        {
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-C3-0169",
+          "reason": "DUPLICATE"
+        }
+      ],
+      "saga_id": "ORD-C3",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "FENCED_RECORDS_DROPPED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-F1",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-F1",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-F1",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-F1",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F1",
+            "order_id": "ORD-F1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-F1-0171",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 4,
+          "producer_id": "order-svc-A",
+          "topic": "orders",
+          "ts": 1720260774044
+        },
+        {
+          "caused_by": "evt-ORD-F1-0171",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F1",
+            "method": "card",
+            "order_id": "ORD-F1",
+            "payment_id": "pay-ORD-F1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-F1-0172",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 7,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260775021
+        },
+        {
+          "caused_by": "evt-ORD-F1-0172",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F1",
+            "hold_id": "hold-ORD-F1",
+            "order_id": "ORD-F1",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-F1-0173",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 8,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260775998
+        },
+        {
+          "caused_by": "evt-ORD-F1-0173",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F1",
+            "order_id": "ORD-F1",
+            "payment_id": "pay-ORD-F1"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-F1-0174",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 7,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260776975
+        },
+        {
+          "caused_by": "evt-ORD-F1-0174",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-F1",
+            "order_id": "ORD-F1",
+            "shipment_id": "shp-ORD-F1"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-F1-0175",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260777952
+        },
+        {
+          "caused_by": "evt-ORD-F1-0175",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-F1",
+            "order_id": "ORD-F1"
+          },
+          "epoch": 1,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-F1-0176",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 4,
+          "producer_id": "order-svc-B",
+          "topic": "orders",
+          "ts": 1720260778929
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-F1-0177",
+          "reason": "FENCED_PRODUCER"
+        }
+      ],
+      "saga_id": "ORD-F1",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "FENCED_RECORDS_DROPPED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-F2",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-F2",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-F2",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-F2",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F2",
+            "order_id": "ORD-F2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-F2-0178",
+          "idem_key": null,
+          "offset": 13,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260780883
+        },
+        {
+          "caused_by": "evt-ORD-F2-0178",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F2",
+            "method": "card",
+            "order_id": "ORD-F2",
+            "payment_id": "pay-ORD-F2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-F2-0179",
+          "idem_key": null,
+          "offset": 12,
+          "partition": 8,
+          "producer_id": "pay-svc-A",
+          "topic": "payments",
+          "ts": 1720260781860
+        },
+        {
+          "caused_by": "evt-ORD-F2-0179",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F2",
+            "hold_id": "hold-ORD-F2",
+            "order_id": "ORD-F2",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-F2-0180",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260782837
+        },
+        {
+          "caused_by": "evt-ORD-F2-0180",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-F2",
+            "order_id": "ORD-F2",
+            "payment_id": "pay-ORD-F2"
+          },
+          "epoch": 1,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-F2-0181",
+          "idem_key": null,
+          "offset": 13,
+          "partition": 8,
+          "producer_id": "pay-svc-B",
+          "topic": "payments",
+          "ts": 1720260783814
+        },
+        {
+          "caused_by": "evt-ORD-F2-0181",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-F2",
+            "order_id": "ORD-F2",
+            "shipment_id": "shp-ORD-F2"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-F2-0182",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260784791
+        },
+        {
+          "caused_by": "evt-ORD-F2-0182",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-F2",
+            "order_id": "ORD-F2"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-F2-0183",
+          "idem_key": null,
+          "offset": 14,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260785768
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-F2-0184",
+          "reason": "FENCED_PRODUCER"
+        }
+      ],
+      "saga_id": "ORD-F2",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H1",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H1",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H1",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H1",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H1",
+            "order_id": "ORD-H1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H1-0000",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260606977
+        },
+        {
+          "caused_by": "evt-ORD-H1-0000",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H1",
+            "method": "card",
+            "order_id": "ORD-H1",
+            "payment_id": "pay-ORD-H1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H1-0001",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 3,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260607954
+        },
+        {
+          "caused_by": "evt-ORD-H1-0001",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H1",
+            "hold_id": "hold-ORD-H1",
+            "order_id": "ORD-H1",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H1-0002",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260608931
+        },
+        {
+          "caused_by": "evt-ORD-H1-0002",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H1",
+            "order_id": "ORD-H1",
+            "payment_id": "pay-ORD-H1"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H1-0003",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 3,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260609908
+        },
+        {
+          "caused_by": "evt-ORD-H1-0003",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H1",
+            "order_id": "ORD-H1",
+            "shipment_id": "shp-ORD-H1"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H1-0004",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260610885
+        },
+        {
+          "caused_by": "evt-ORD-H1-0004",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H1",
+            "order_id": "ORD-H1"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H1-0005",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260611862
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H1",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": "order.confirmed",
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H10",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H10",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H10",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H10",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H10",
+            "order_id": "ORD-H10"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H10-0058",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260663643
+        },
+        {
+          "caused_by": "evt-ORD-H10-0058",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H10",
+            "method": "card",
+            "order_id": "ORD-H10",
+            "payment_id": "pay-ORD-H10"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H10-0059",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260664620
+        },
+        {
+          "caused_by": "evt-ORD-H10-0059",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H10",
+            "hold_id": "hold-ORD-H10",
+            "order_id": "ORD-H10",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H10-0060",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 2,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260665597
+        },
+        {
+          "caused_by": "evt-ORD-H10-0060",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H10",
+            "order_id": "ORD-H10",
+            "payment_id": "pay-ORD-H10"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H10-0061",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260666574
+        },
+        {
+          "caused_by": "evt-ORD-H10-0061",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H10",
+            "order_id": "ORD-H10",
+            "shipment_id": "shp-ORD-H10"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H10-0062",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260667551
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H10-0063",
+          "reason": "OFFSET_ORDER_VIOLATION"
+        }
+      ],
+      "saga_id": "ORD-H10",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H2",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H2",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H2",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H2",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H2",
+            "order_id": "ORD-H2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H2-0006",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260612839
+        },
+        {
+          "caused_by": "evt-ORD-H2-0006",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H2",
+            "method": "card",
+            "order_id": "ORD-H2",
+            "payment_id": "pay-ORD-H2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H2-0007",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 3,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260613816
+        },
+        {
+          "caused_by": "evt-ORD-H2-0007",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H2",
+            "hold_id": "hold-ORD-H2",
+            "order_id": "ORD-H2",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H2-0008",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260614793
+        },
+        {
+          "caused_by": "evt-ORD-H2-0008",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H2",
+            "order_id": "ORD-H2",
+            "payment_id": "pay-ORD-H2"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H2-0009",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 3,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260615770
+        },
+        {
+          "caused_by": "evt-ORD-H2-0009",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H2",
+            "order_id": "ORD-H2",
+            "shipment_id": "shp-ORD-H2"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H2-0010",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260616747
+        },
+        {
+          "caused_by": "evt-ORD-H2-0010",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H2",
+            "order_id": "ORD-H2"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H2-0011",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260617724
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H2",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H3",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H3",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H3",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H3",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H3",
+            "order_id": "ORD-H3"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H3-0012",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260618701
+        },
+        {
+          "caused_by": "evt-ORD-H3-0012",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H3",
+            "method": "card",
+            "order_id": "ORD-H3",
+            "payment_id": "pay-ORD-H3"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H3-0013",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260619678
+        },
+        {
+          "caused_by": "evt-ORD-H3-0013",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H3",
+            "hold_id": "hold-ORD-H3",
+            "order_id": "ORD-H3",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H3-0014",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 3,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260620655
+        },
+        {
+          "caused_by": "evt-ORD-H3-0014",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H3",
+            "order_id": "ORD-H3",
+            "payment_id": "pay-ORD-H3"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H3-0015",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260621632
+        },
+        {
+          "caused_by": "evt-ORD-H3-0015",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H3",
+            "order_id": "ORD-H3",
+            "shipment_id": "shp-ORD-H3"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H3-0016",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260622609
+        },
+        {
+          "caused_by": "evt-ORD-H3-0016",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H3",
+            "order_id": "ORD-H3"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H3-0017",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260623586
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H3",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H4",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H4",
+          "state": "deleted"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H4",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H4",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H4",
+            "order_id": "ORD-H4"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H4-0018",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260624563
+        },
+        {
+          "caused_by": "evt-ORD-H4-0018",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H4",
+            "method": "card",
+            "order_id": "ORD-H4",
+            "payment_id": "pay-ORD-H4"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H4-0019",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 1,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260625540
+        },
+        {
+          "caused_by": "evt-ORD-H4-0019",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H4",
+            "hold_id": "hold-ORD-H4",
+            "order_id": "ORD-H4",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H4-0020",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 4,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260626517
+        },
+        {
+          "caused_by": "evt-ORD-H4-0020",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H4",
+            "order_id": "ORD-H4",
+            "payment_id": "pay-ORD-H4"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H4-0021",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 1,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260627494
+        },
+        {
+          "caused_by": "evt-ORD-H4-0021",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H4",
+            "order_id": "ORD-H4",
+            "shipment_id": "shp-ORD-H4"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H4-0022",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260628471
+        },
+        {
+          "caused_by": "evt-ORD-H4-0022",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H4",
+            "order_id": "ORD-H4"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H4-0023",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260629448
+        },
+        {
+          "caused_by": "evt-ORD-H4-0023",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H4",
+            "deleted_at": 1700000000000,
+            "order_id": "ORD-H4"
+          },
+          "epoch": 0,
+          "event": "order.deleted",
+          "event_id": "evt-ORD-H4-0024",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260630425
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H4",
+      "status": "DELETED"
+    },
+    {
+      "ambiguous_reason": "COMPENSATION_AFTER_CONFIRMED",
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H5",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H5",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H5",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H5",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H5",
+            "order_id": "ORD-H5"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H5-0025",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260631402
+        },
+        {
+          "caused_by": "evt-ORD-H5-0025",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H5",
+            "method": "card",
+            "order_id": "ORD-H5",
+            "payment_id": "pay-ORD-H5"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H5-0026",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260632379
+        },
+        {
+          "caused_by": "evt-ORD-H5-0026",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H5",
+            "hold_id": "hold-ORD-H5",
+            "order_id": "ORD-H5",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H5-0027",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 8,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260633356
+        },
+        {
+          "caused_by": "evt-ORD-H5-0027",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H5",
+            "order_id": "ORD-H5",
+            "payment_id": "pay-ORD-H5"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H5-0028",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260634333
+        },
+        {
+          "caused_by": "evt-ORD-H5-0028",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H5",
+            "order_id": "ORD-H5",
+            "shipment_id": "shp-ORD-H5"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H5-0029",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260635310
+        },
+        {
+          "caused_by": "evt-ORD-H5-0029",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H5",
+            "order_id": "ORD-H5"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H5-0030",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260636287
+        },
+        {
+          "caused_by": "evt-ORD-H5-0030",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H5",
+            "order_id": "ORD-H5",
+            "payment_id": "pay-ORD-H5"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-H5-0031",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260637264
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H5",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "COMPACTION_HOLE"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H6",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H6",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H6",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H6",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "evt-ORD-H6-0032",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H6",
+            "method": "card",
+            "order_id": "ORD-H6",
+            "payment_id": "pay-ORD-H6"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H6-0033",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 4,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260639218
+        },
+        {
+          "caused_by": "evt-ORD-H6-0033",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H6",
+            "hold_id": "hold-ORD-H6",
+            "order_id": "ORD-H6",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H6-0034",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 3,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260640195
+        },
+        {
+          "caused_by": "evt-ORD-H6-0034",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H6",
+            "order_id": "ORD-H6",
+            "payment_id": "pay-ORD-H6"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H6-0035",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 4,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260641172
+        },
+        {
+          "caused_by": "evt-ORD-H6-0035",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H6",
+            "order_id": "ORD-H6",
+            "shipment_id": "shp-ORD-H6"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H6-0036",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260642149
+        },
+        {
+          "caused_by": "evt-ORD-H6-0036",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H6",
+            "order_id": "ORD-H6"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H6-0037",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260643126
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-H6",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "DUPLICATE_SUPERSEDED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H7",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H7",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H7",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H7",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H7",
+            "order_id": "ORD-H7"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H7-0038",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260644103
+        },
+        {
+          "caused_by": "evt-ORD-H7-0038",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H7",
+            "method": "card",
+            "order_id": "ORD-H7",
+            "payment_id": "pay-ORD-H7"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H7-0039",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260645080
+        },
+        {
+          "caused_by": "evt-ORD-H7-0039",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H7",
+            "hold_id": "hold-ORD-H7",
+            "order_id": "ORD-H7",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H7-0040",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 1,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260646057
+        },
+        {
+          "caused_by": "evt-ORD-H7-0040",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H7",
+            "order_id": "ORD-H7",
+            "payment_id": "pay-ORD-H7"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H7-0041",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260647034
+        },
+        {
+          "caused_by": "evt-ORD-H7-0041",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H7",
+            "order_id": "ORD-H7",
+            "shipment_id": "shp-ORD-H7"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H7-0042",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260648011
+        },
+        {
+          "caused_by": "evt-ORD-H7-0042",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H7",
+            "order_id": "ORD-H7"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H7-0043",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260648988
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "order.created",
+          "event_id": "evt-ORD-H7-0038",
+          "reason": "DUPLICATE"
+        }
+      ],
+      "saga_id": "ORD-H7",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [
+        "DUPLICATE_SUPERSEDED"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H8",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H8",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H8",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H8",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H8",
+            "order_id": "ORD-H8"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H8-0044",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260649965
+        },
+        {
+          "caused_by": "evt-ORD-H8-0044",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H8",
+            "method": "card",
+            "order_id": "ORD-H8",
+            "payment_id": "pay-ORD-H8"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H8-0046",
+          "idem_key": "pay-idem-ORD-H8",
+          "offset": 1,
+          "partition": 7,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260651919
+        },
+        {
+          "caused_by": "evt-ORD-H8-0046",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H8",
+            "hold_id": "hold-ORD-H8",
+            "order_id": "ORD-H8",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H8-0047",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260652896
+        },
+        {
+          "caused_by": "evt-ORD-H8-0047",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H8",
+            "order_id": "ORD-H8",
+            "payment_id": "pay-ORD-H8"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H8-0048",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 7,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260653873
+        },
+        {
+          "caused_by": "evt-ORD-H8-0048",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H8",
+            "order_id": "ORD-H8",
+            "shipment_id": "shp-ORD-H8"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H8-0049",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260654850
+        },
+        {
+          "caused_by": "evt-ORD-H8-0049",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H8",
+            "order_id": "ORD-H8"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H8-0050",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260655827
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H8-0045",
+          "reason": "IDEMPOTENCY_SUPERSEDED"
+        }
+      ],
+      "saga_id": "ORD-H8",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-H9",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-H9",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-H9",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-H9",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H9",
+            "order_id": "ORD-H9"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-H9-0051",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260656804
+        },
+        {
+          "caused_by": "evt-ORD-H9-0051",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H9",
+            "method": "card",
+            "order_id": "ORD-H9",
+            "payment_id": "pay-ORD-H9"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-H9-0052",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260657781
+        },
+        {
+          "caused_by": "evt-ORD-H9-0052",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H9",
+            "hold_id": "hold-ORD-H9",
+            "order_id": "ORD-H9",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-H9-0053",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 7,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260658758
+        },
+        {
+          "caused_by": "evt-ORD-H9-0053",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-H9",
+            "order_id": "ORD-H9",
+            "payment_id": "pay-ORD-H9"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H9-0054",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260659735
+        },
+        {
+          "caused_by": "evt-ORD-H9-0054",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-H9",
+            "order_id": "ORD-H9",
+            "shipment_id": "shp-ORD-H9"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-H9-0056",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260661689
+        },
+        {
+          "caused_by": "evt-ORD-H9-0056",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-H9",
+            "order_id": "ORD-H9"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-H9-0057",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260662666
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.captured",
+          "event_id": "evt-ORD-H9-0055",
+          "reason": "OFFSET_ORDER_VIOLATION"
+        }
+      ],
+      "saga_id": "ORD-H9",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": "stock.reserved",
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-IP1",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-IP1",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP1",
+            "order_id": "ORD-IP1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-IP1-0199",
+          "idem_key": null,
+          "offset": 23,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260801400
+        },
+        {
+          "caused_by": "evt-ORD-IP1-0199",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP1",
+            "method": "card",
+            "order_id": "ORD-IP1",
+            "payment_id": "pay-ORD-IP1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-IP1-0200",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260802377
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-IP1",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": "payment.authorized",
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-IP2",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP2",
+            "order_id": "ORD-IP2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-IP2-0201",
+          "idem_key": null,
+          "offset": 14,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260803354
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-IP2",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": "order.confirmed",
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-IP3",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-IP3",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-IP3",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-IP3",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP3",
+            "order_id": "ORD-IP3"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-IP3-0202",
+          "idem_key": null,
+          "offset": 15,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260804331
+        },
+        {
+          "caused_by": "evt-ORD-IP3-0202",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP3",
+            "method": "card",
+            "order_id": "ORD-IP3",
+            "payment_id": "pay-ORD-IP3"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-IP3-0203",
+          "idem_key": null,
+          "offset": 11,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260805308
+        },
+        {
+          "caused_by": "evt-ORD-IP3-0203",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP3",
+            "hold_id": "hold-ORD-IP3",
+            "order_id": "ORD-IP3",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-IP3-0204",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 1,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260806285
+        },
+        {
+          "caused_by": "evt-ORD-IP3-0204",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-IP3",
+            "order_id": "ORD-IP3",
+            "payment_id": "pay-ORD-IP3"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-IP3-0205",
+          "idem_key": null,
+          "offset": 12,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260807262
+        },
+        {
+          "caused_by": "evt-ORD-IP3-0205",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-IP3",
+            "order_id": "ORD-IP3",
+            "shipment_id": "shp-ORD-IP3"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-IP3-0206",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 0,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260808239
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-IP3",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "ambiguous_reason": "CAUSAL_LINK_MISSING",
+      "anomalies": [
+        "CAUSAL_LINK_MISSING"
+      ],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-M1",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-M1",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-M1",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-M1",
+          "state": "cancelled"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-M1-0131",
+          "idem_key": null,
+          "offset": 11,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260734964
+        },
+        {
+          "caused_by": "evt-ORD-M1-0131",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "method": "card",
+            "order_id": "ORD-M1",
+            "payment_id": "pay-ORD-M1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-M1-0132",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260735941
+        },
+        {
+          "caused_by": "evt-ORD-M1-0132",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "hold_id": "hold-ORD-M1",
+            "order_id": "ORD-M1",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-M1-0133",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 8,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260736918
+        },
+        {
+          "caused_by": "evt-ORD-M1-0133",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1",
+            "payment_id": "pay-ORD-M1"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-M1-0134",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 5,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260737895
+        },
+        {
+          "caused_by": "evt-ORD-M1-0134",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1",
+            "shipment_id": "shp-ORD-M1"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-M1-0135",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260738872
+        },
+        {
+          "caused_by": "evt-ORD-M1-0134",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1",
+            "reason": "label_error",
+            "shipment_id": "shp-ORD-M1"
+          },
+          "epoch": 0,
+          "event": "shipment.failed",
+          "event_id": "evt-ORD-M1-0136",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260739849
+        },
+        {
+          "caused_by": "missing-refund-ORD-M1",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "hold_id": "hold-ORD-M1",
+            "order_id": "ORD-M1"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-M1-0137",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 8,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260740826
+        },
+        {
+          "caused_by": "evt-ORD-M1-0137",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1",
+            "shipment_id": "shp-ORD-M1"
+          },
+          "epoch": 0,
+          "event": "shipment.cancelled",
+          "event_id": "evt-ORD-M1-0138",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 3,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260741803
+        },
+        {
+          "caused_by": "evt-ORD-M1-0136",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-M1",
+            "order_id": "ORD-M1",
+            "reason": "shipment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-M1-0139",
+          "idem_key": null,
+          "offset": 12,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260742780
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-M1",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-O1",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-O1",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O1",
+            "order_id": "ORD-O1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-O1-0090",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260694907
+        },
+        {
+          "caused_by": "evt-ORD-O1-0090",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O1",
+            "method": "card",
+            "order_id": "ORD-O1",
+            "payment_id": "pay-ORD-O1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-O1-0091",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 0,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260695884
+        },
+        {
+          "caused_by": "evt-ORD-O1-0091",
+          "data": {
+            "amount": 99.5,
+            "available": 0,
+            "customer_id": "cus-ORD-O1",
+            "order_id": "ORD-O1",
+            "partial_reservation": false,
+            "requested": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.out_of_stock",
+          "event_id": "evt-ORD-O1-0092",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260696861
+        },
+        {
+          "caused_by": "evt-ORD-O1-0092",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O1",
+            "order_id": "ORD-O1",
+            "payment_id": "pay-ORD-O1"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-O1-0093",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 0,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260697838
+        },
+        {
+          "caused_by": "evt-ORD-O1-0092",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O1",
+            "order_id": "ORD-O1",
+            "reason": "out_of_stock"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-O1-0094",
+          "idem_key": null,
+          "offset": 11,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260698815
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-O1",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-O2",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-O2",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O2",
+            "order_id": "ORD-O2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-O2-0095",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260699792
+        },
+        {
+          "caused_by": "evt-ORD-O2-0095",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O2",
+            "method": "card",
+            "order_id": "ORD-O2",
+            "payment_id": "pay-ORD-O2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-O2-0096",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 3,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260700769
+        },
+        {
+          "caused_by": "evt-ORD-O2-0096",
+          "data": {
+            "amount": 99.5,
+            "available": 0,
+            "customer_id": "cus-ORD-O2",
+            "order_id": "ORD-O2",
+            "partial_reservation": false,
+            "requested": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.out_of_stock",
+          "event_id": "evt-ORD-O2-0097",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260701746
+        },
+        {
+          "caused_by": "evt-ORD-O2-0097",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O2",
+            "order_id": "ORD-O2",
+            "reason": "out_of_stock"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-O2-0098",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260702723
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-O2",
+      "status": "COMPENSATING"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-O3",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-O3",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-O3",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "order_id": "ORD-O3"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-O3-0099",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260703700
+        },
+        {
+          "caused_by": "evt-ORD-O3-0099",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "method": "card",
+            "order_id": "ORD-O3",
+            "payment_id": "pay-ORD-O3"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-O3-0100",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260704677
+        },
+        {
+          "caused_by": "evt-ORD-O3-0100",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "hold_id": "hold-ORD-O3",
+            "order_id": "ORD-O3",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-O3-0101",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260705654
+        },
+        {
+          "caused_by": "evt-ORD-O3-0100",
+          "data": {
+            "amount": 99.5,
+            "available": 0,
+            "customer_id": "cus-ORD-O3",
+            "order_id": "ORD-O3",
+            "partial_reservation": true,
+            "requested": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.out_of_stock",
+          "event_id": "evt-ORD-O3-0102",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260706631
+        },
+        {
+          "caused_by": "evt-ORD-O3-0102",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "order_id": "ORD-O3",
+            "payment_id": "pay-ORD-O3"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-O3-0103",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260707608
+        },
+        {
+          "caused_by": "evt-ORD-O3-0103",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "hold_id": "hold-ORD-O3",
+            "order_id": "ORD-O3"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-O3-0104",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 0,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260708585
+        },
+        {
+          "caused_by": "evt-ORD-O3-0102",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O3",
+            "order_id": "ORD-O3",
+            "reason": "out_of_stock"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-O3-0105",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260709562
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-O3",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-O4",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-O4",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-O4",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O4",
+            "order_id": "ORD-O4"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-O4-0106",
+          "idem_key": null,
+          "offset": 12,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260710539
+        },
+        {
+          "caused_by": "evt-ORD-O4-0106",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O4",
+            "method": "card",
+            "order_id": "ORD-O4",
+            "payment_id": "pay-ORD-O4"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-O4-0107",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260711516
+        },
+        {
+          "caused_by": "evt-ORD-O4-0107",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O4",
+            "hold_id": "hold-ORD-O4",
+            "order_id": "ORD-O4",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-O4-0108",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260712493
+        },
+        {
+          "caused_by": "evt-ORD-O4-0107",
+          "data": {
+            "amount": 99.5,
+            "available": 0,
+            "customer_id": "cus-ORD-O4",
+            "order_id": "ORD-O4",
+            "partial_reservation": true,
+            "requested": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.out_of_stock",
+          "event_id": "evt-ORD-O4-0109",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260713470
+        },
+        {
+          "caused_by": "evt-ORD-O4-0109",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O4",
+            "order_id": "ORD-O4",
+            "payment_id": "pay-ORD-O4"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-O4-0110",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 8,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260714447
+        },
+        {
+          "caused_by": "evt-ORD-O4-0110",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-O4",
+            "hold_id": "hold-ORD-O4",
+            "order_id": "ORD-O4"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-O4-0111",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 9,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260715424
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-O4",
+      "status": "COMPENSATING"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-P1",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-P1",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P1",
+            "order_id": "ORD-P1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-P1-0064",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260669505
+        },
+        {
+          "caused_by": "evt-ORD-P1-0064",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P1",
+            "method": "card",
+            "order_id": "ORD-P1",
+            "payment_id": "pay-ORD-P1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-P1-0065",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260670482
+        },
+        {
+          "caused_by": "evt-ORD-P1-0065",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P1",
+            "order_id": "ORD-P1",
+            "payment_id": "pay-ORD-P1",
+            "reason": "declined",
+            "retryable": false
+          },
+          "epoch": 0,
+          "event": "payment.failed",
+          "event_id": "evt-ORD-P1-0066",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260671459
+        },
+        {
+          "caused_by": "evt-ORD-P1-0066",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P1",
+            "order_id": "ORD-P1",
+            "reason": "payment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-P1-0067",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260672436
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-P1",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-P2",
+          "state": "created"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-P2",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P2",
+            "order_id": "ORD-P2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-P2-0068",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 2,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260673413
+        },
+        {
+          "caused_by": "evt-ORD-P2-0068",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P2",
+            "method": "card",
+            "order_id": "ORD-P2",
+            "payment_id": "pay-ORD-P2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-P2-0069",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 2,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260674390
+        },
+        {
+          "caused_by": "evt-ORD-P2-0069",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P2",
+            "order_id": "ORD-P2",
+            "payment_id": "pay-ORD-P2",
+            "reason": "declined",
+            "retryable": false
+          },
+          "epoch": 0,
+          "event": "payment.failed",
+          "event_id": "evt-ORD-P2-0070",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 2,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260675367
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-P2",
+      "status": "COMPENSATING"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-P3",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-P3",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P3",
+            "order_id": "ORD-P3"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-P3-0071",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260676344
+        },
+        {
+          "caused_by": "evt-ORD-P3-0071",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P3",
+            "method": "card",
+            "order_id": "ORD-P3",
+            "payment_id": "pay-ORD-P3"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-P3-0072",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260677321
+        },
+        {
+          "caused_by": "evt-ORD-P3-0072",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P3",
+            "order_id": "ORD-P3",
+            "payment_id": "pay-ORD-P3",
+            "reason": "declined",
+            "retryable": false
+          },
+          "epoch": 0,
+          "event": "payment.failed",
+          "event_id": "evt-ORD-P3-0073",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260678298
+        },
+        {
+          "caused_by": "evt-ORD-P3-0073",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P3",
+            "order_id": "ORD-P3",
+            "reason": "payment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-P3-0076",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260681229
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-P3-0074",
+          "reason": "COMPENSATION_PRECEDENCE"
+        },
+        {
+          "event": "payment.captured",
+          "event_id": "evt-ORD-P3-0075",
+          "reason": "COMPENSATION_PRECEDENCE"
+        }
+      ],
+      "saga_id": "ORD-P3",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": null,
+          "state": "none"
+        },
+        "order": {
+          "entity_id": "ORD-P4",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-P4",
+          "state": "authorized"
+        },
+        "shipment": {
+          "entity_id": null,
+          "state": "none"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P4",
+            "order_id": "ORD-P4"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-P4-0077",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260682206
+        },
+        {
+          "caused_by": "evt-ORD-P4-0077",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P4",
+            "method": "card",
+            "order_id": "ORD-P4",
+            "payment_id": "pay-ORD-P4"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-P4-0078",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260683183
+        },
+        {
+          "caused_by": "evt-ORD-P4-0078",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P4",
+            "order_id": "ORD-P4",
+            "payment_id": "pay-ORD-P4",
+            "reason": "declined",
+            "retryable": false
+          },
+          "epoch": 0,
+          "event": "payment.failed",
+          "event_id": "evt-ORD-P4-0079",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260684160
+        },
+        {
+          "caused_by": "evt-ORD-P4-0079",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-P4",
+            "order_id": "ORD-P4",
+            "reason": "payment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-P4-0081",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 1,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260686114
+        }
+      ],
+      "events_discarded": [
+        {
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-P4-0080",
+          "reason": "COMPENSATION_PRECEDENCE"
+        }
+      ],
+      "saga_id": "ORD-P4",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-R1",
+          "state": "reserved"
+        },
+        "order": {
+          "entity_id": "ORD-R1",
+          "state": "confirmed"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-R1",
+          "state": "captured"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-R1",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "order_id": "ORD-R1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-R1-0082",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260687091
+        },
+        {
+          "caused_by": "evt-ORD-R1-0082",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "method": "card",
+            "order_id": "ORD-R1",
+            "payment_id": "pay-ORD-R1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-R1-0083",
+          "idem_key": "attempt-1-ORD-R1",
+          "offset": 3,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260688068
+        },
+        {
+          "caused_by": "evt-ORD-R1-0084",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "method": "card",
+            "order_id": "ORD-R1",
+            "payment_id": "pay-ORD-R1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-R1-0085",
+          "idem_key": "attempt-2-ORD-R1",
+          "offset": 5,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260690022
+        },
+        {
+          "caused_by": "evt-ORD-R1-0083",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "order_id": "ORD-R1",
+            "payment_id": "pay-ORD-R1",
+            "reason": "timeout",
+            "retryable": true
+          },
+          "epoch": 0,
+          "event": "payment.failed",
+          "event_id": "evt-ORD-R1-0084",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260689045
+        },
+        {
+          "caused_by": "evt-ORD-R1-0085",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "hold_id": "hold-ORD-R1",
+            "order_id": "ORD-R1",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-R1-0086",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 3,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260690999
+        },
+        {
+          "caused_by": "evt-ORD-R1-0086",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-R1",
+            "order_id": "ORD-R1",
+            "payment_id": "pay-ORD-R1"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-R1-0087",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 6,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260691976
+        },
+        {
+          "caused_by": "evt-ORD-R1-0087",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-R1",
+            "order_id": "ORD-R1",
+            "shipment_id": "shp-ORD-R1"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-R1-0088",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260692953
+        },
+        {
+          "caused_by": "evt-ORD-R1-0088",
+          "data": {
+            "amount": 99.5,
+            "confirmed_at": 1700000000000,
+            "customer_id": "cus-ORD-R1",
+            "order_id": "ORD-R1"
+          },
+          "epoch": 0,
+          "event": "order.confirmed",
+          "event_id": "evt-ORD-R1-0089",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260693930
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-R1",
+      "status": "CONFIRMED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-S1",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-S1",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-S1",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-S1",
+          "state": "cancelled"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-S1-0112",
+          "idem_key": null,
+          "offset": 11,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260716401
+        },
+        {
+          "caused_by": "evt-ORD-S1-0112",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "method": "card",
+            "order_id": "ORD-S1",
+            "payment_id": "pay-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-S1-0113",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 4,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260717378
+        },
+        {
+          "caused_by": "evt-ORD-S1-0113",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "hold_id": "hold-ORD-S1",
+            "order_id": "ORD-S1",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-S1-0114",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 2,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260718355
+        },
+        {
+          "caused_by": "evt-ORD-S1-0114",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "payment_id": "pay-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-S1-0115",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 4,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260719332
+        },
+        {
+          "caused_by": "evt-ORD-S1-0115",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "shipment_id": "shp-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-S1-0116",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260720309
+        },
+        {
+          "caused_by": "evt-ORD-S1-0115",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "reason": "label_error",
+            "shipment_id": "shp-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "shipment.failed",
+          "event_id": "evt-ORD-S1-0117",
+          "idem_key": null,
+          "offset": 3,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260721286
+        },
+        {
+          "caused_by": "evt-ORD-S1-0117",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "payment_id": "pay-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-S1-0118",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 4,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260722263
+        },
+        {
+          "caused_by": "evt-ORD-S1-0118",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "hold_id": "hold-ORD-S1",
+            "order_id": "ORD-S1"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-S1-0119",
+          "idem_key": null,
+          "offset": 2,
+          "partition": 2,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260723240
+        },
+        {
+          "caused_by": "evt-ORD-S1-0119",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "shipment_id": "shp-ORD-S1"
+          },
+          "epoch": 0,
+          "event": "shipment.cancelled",
+          "event_id": "evt-ORD-S1-0120",
+          "idem_key": null,
+          "offset": 4,
+          "partition": 2,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260724217
+        },
+        {
+          "caused_by": "evt-ORD-S1-0117",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S1",
+            "order_id": "ORD-S1",
+            "reason": "shipment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-S1-0121",
+          "idem_key": null,
+          "offset": 12,
+          "partition": 0,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260725194
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-S1",
+      "status": "COMPENSATED"
+    },
+    {
+      "ambiguous_reason": null,
+      "anomalies": [],
+      "blocked_on": null,
+      "entities": {
+        "inventory": {
+          "entity_id": "hold-ORD-S2",
+          "state": "released"
+        },
+        "order": {
+          "entity_id": "ORD-S2",
+          "state": "cancelled"
+        },
+        "payment": {
+          "entity_id": "pay-ORD-S2",
+          "state": "refunded"
+        },
+        "shipment": {
+          "entity_id": "shp-ORD-S2",
+          "state": "created"
+        }
+      },
+      "events_applied": [
+        {
+          "caused_by": "init",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2"
+          },
+          "epoch": 0,
+          "event": "order.created",
+          "event_id": "evt-ORD-S2-0122",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260726171
+        },
+        {
+          "caused_by": "evt-ORD-S2-0122",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "method": "card",
+            "order_id": "ORD-S2",
+            "payment_id": "pay-ORD-S2"
+          },
+          "epoch": 0,
+          "event": "payment.authorized",
+          "event_id": "evt-ORD-S2-0123",
+          "idem_key": null,
+          "offset": 7,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260727148
+        },
+        {
+          "caused_by": "evt-ORD-S2-0123",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "hold_id": "hold-ORD-S2",
+            "order_id": "ORD-S2",
+            "qty": 1,
+            "sku": "SKU-9"
+          },
+          "epoch": 0,
+          "event": "stock.reserved",
+          "event_id": "evt-ORD-S2-0124",
+          "idem_key": null,
+          "offset": 0,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260728125
+        },
+        {
+          "caused_by": "evt-ORD-S2-0124",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2",
+            "payment_id": "pay-ORD-S2"
+          },
+          "epoch": 0,
+          "event": "payment.captured",
+          "event_id": "evt-ORD-S2-0125",
+          "idem_key": null,
+          "offset": 8,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260729102
+        },
+        {
+          "caused_by": "evt-ORD-S2-0125",
+          "data": {
+            "amount": 99.5,
+            "carrier": "dhl",
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2",
+            "shipment_id": "shp-ORD-S2"
+          },
+          "epoch": 0,
+          "event": "shipment.created",
+          "event_id": "evt-ORD-S2-0126",
+          "idem_key": null,
+          "offset": 5,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260730079
+        },
+        {
+          "caused_by": "evt-ORD-S2-0125",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2",
+            "reason": "label_error",
+            "shipment_id": "shp-ORD-S2"
+          },
+          "epoch": 0,
+          "event": "shipment.failed",
+          "event_id": "evt-ORD-S2-0127",
+          "idem_key": null,
+          "offset": 6,
+          "partition": 1,
+          "producer_id": "ship-svc-01",
+          "topic": "shipping",
+          "ts": 1720260731056
+        },
+        {
+          "caused_by": "evt-ORD-S2-0127",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2",
+            "payment_id": "pay-ORD-S2"
+          },
+          "epoch": 0,
+          "event": "payment.refunded",
+          "event_id": "evt-ORD-S2-0128",
+          "idem_key": null,
+          "offset": 9,
+          "partition": 9,
+          "producer_id": "pay-svc-01",
+          "topic": "payments",
+          "ts": 1720260732033
+        },
+        {
+          "caused_by": "evt-ORD-S2-0128",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "hold_id": "hold-ORD-S2",
+            "order_id": "ORD-S2"
+          },
+          "epoch": 0,
+          "event": "stock.released",
+          "event_id": "evt-ORD-S2-0129",
+          "idem_key": null,
+          "offset": 1,
+          "partition": 5,
+          "producer_id": "inv-svc-01",
+          "topic": "inventory",
+          "ts": 1720260733010
+        },
+        {
+          "caused_by": "evt-ORD-S2-0127",
+          "data": {
+            "amount": 99.5,
+            "customer_id": "cus-ORD-S2",
+            "order_id": "ORD-S2",
+            "reason": "shipment_failed"
+          },
+          "epoch": 0,
+          "event": "order.cancelled",
+          "event_id": "evt-ORD-S2-0130",
+          "idem_key": null,
+          "offset": 10,
+          "partition": 3,
+          "producer_id": "order-svc-01",
+          "topic": "orders",
+          "ts": 1720260733987
+        }
+      ],
+      "events_discarded": [],
+      "saga_id": "ORD-S2",
+      "status": "COMPENSATING"
+    }
+  ],
+  "schema_version": "1.0",
+  "summary": {
+    "by_status": {
+      "AMBIGUOUS": 2,
+      "COMPENSATED": 7,
+      "COMPENSATING": 5,
+      "CONFIRMED": 13,
+      "DELETED": 1,
+      "IN_PROGRESS": 5
+    },
+    "compaction_holes": 2,
+    "record_count": 216,
+    "records_applied": 190,
+    "records_discarded_by_reason": {
+      "ABORTED_TRANSACTION": 4,
+      "COMPENSATION_PRECEDENCE": 4,
+      "DUPLICATE": 2,
+      "FENCED_PRODUCER": 2,
+      "IDEMPOTENCY_SUPERSEDED": 2,
+      "INVALID_SCHEMA": 5,
+      "LATE_RETRY": 1,
+      "NO_ORDER_REF": 4,
+      "OFFSET_ORDER_VIOLATION": 2
+    },
+    "saga_count": 33
+  }
+}

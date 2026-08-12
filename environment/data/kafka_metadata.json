@@ -1,0 +1,34 @@
+{
+  "aborted_transactions": [
+    {
+      "epoch": 0,
+      "partition": 0,
+      "producer_id": "pay-svc-01",
+      "topic": "payments",
+      "txn_id": "txn-abrt-1"
+    },
+    {
+      "epoch": 0,
+      "partition": 9,
+      "producer_id": "inv-svc-01",
+      "topic": "inventory",
+      "txn_id": "txn-abrt-1"
+    },
+    {
+      "epoch": 0,
+      "partition": 0,
+      "producer_id": "pay-svc-01",
+      "topic": "payments",
+      "txn_id": "txn-abrt-1"
+    },
+    {
+      "epoch": 0,
+      "partition": 0,
+      "producer_id": "order-svc-01",
+      "topic": "orders",
+      "txn_id": "txn-abrt-2"
+    }
+  ],
+  "brokers": 9,
+  "cluster": "prod-east"
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://thanos.example/recovery.schema.json",
+  "title": "Project Thanos recovery output",
+  "description": "Validates /app/out/recovery.json produced by the recovery program. The verifier grades the artifact by exact equality with the expected file; this schema is a self-checking aid documented in instruction.md.",
+  "type": "object",
+  "required": ["schema_version", "recovered_sagas", "summary"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "recovered_sagas": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/saga" }
+    },
+    "summary": { "$ref": "#/definitions/summary" }
+  },
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "required": ["entity_id", "state"],
+      "properties": {
+        "entity_id": { "type": ["string", "null"] },
+        "state": { "type": "string" }
+      }
+    },
+    "saga": {
+      "type": "object",
+      "required": [
+        "saga_id", "status", "blocked_on", "ambiguous_reason",
+        "anomalies", "entities", "events_applied", "events_discarded"
+      ],
+      "properties": {
+        "saga_id": { "type": "string" },
+        "status": {
+          "enum": ["CONFIRMED", "COMPENSATED", "COMPENSATING", "IN_PROGRESS", "AMBIGUOUS", "DELETED"]
+        },
+        "blocked_on": {
+          "enum": [
+            "order.created", "payment.authorized", "stock.reserved",
+            "payment.captured", "shipment.created", "order.confirmed",
+            null
+          ],
+          "type": ["string", "null"]
+        },
+        "ambiguous_reason": {
+          "enum": ["CAUSAL_LINK_MISSING", "COMPENSATION_AFTER_CONFIRMED", null],
+          "type": ["string", "null"]
+        },
+        "anomalies": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "COMPACTION_HOLE", "FENCED_RECORDS_DROPPED", "ABORTED_TXN_DROPPED",
+              "LATE_RETRY_IGNORED", "DUPLICATE_SUPERSEDED", "CAUSAL_LINK_MISSING"
+            ]
+          }
+        },
+        "entities": {
+          "type": "object",
+          "required": ["order", "payment", "inventory", "shipment"],
+          "properties": {
+            "order": { "$ref": "#/definitions/entity" },
+            "payment": { "$ref": "#/definitions/entity" },
+            "inventory": { "$ref": "#/definitions/entity" },
+            "shipment": { "$ref": "#/definitions/entity" }
+          }
+        },
+        "events_applied": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/applied_event" }
+        },
+        "events_discarded": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/discarded_event" }
+        }
+      }
+    },
+    "applied_event": {
+      "type": "object",
+      "required": [
+        "event_id", "event", "topic", "partition", "offset",
+        "producer_id", "epoch", "idem_key", "ts", "caused_by", "data"
+      ],
+      "properties": {
+        "event_id": { "type": "string" },
+        "event": {
+          "enum": [
+            "order.created", "payment.authorized", "stock.reserved",
+            "payment.captured", "shipment.created", "order.confirmed",
+            "payment.failed", "stock.out_of_stock", "shipment.failed",
+            "payment.refunded", "stock.released", "shipment.cancelled",
+            "order.cancelled", "order.deleted"
+          ]
+        },
+        "topic": { "enum": ["orders", "payments", "inventory", "shipping"] },
+        "partition": { "type": "integer", "minimum": 0 },
+        "offset": { "type": "integer", "minimum": 0 },
+        "producer_id": { "type": "string" },
+        "epoch": { "type": "integer", "minimum": 0 },
+        "idem_key": { "type": ["string", "null"] },
+        "ts": { "type": "integer" },
+        "caused_by": { "type": "string" },
+        "data": { "type": "object" }
+      }
+    },
+    "discarded_event": {
+      "type": "object",
+      "required": ["event_id", "event", "reason"],
+      "properties": {
+        "event_id": { "type": "string" },
+        "event": { "type": "string" },
+        "reason": {
+          "enum": [
+            "INVALID_SCHEMA", "ABORTED_TRANSACTION", "FENCED_PRODUCER",
+            "OFFSET_ORDER_VIOLATION", "DUPLICATE", "IDEMPOTENCY_SUPERSEDED",
+            "NO_ORDER_REF", "COMPENSATION_PRECEDENCE", "LATE_RETRY"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "saga_count", "by_status", "record_count", "records_applied",
+        "records_discarded_by_reason", "compaction_holes"
+      ],
+      "properties": {
+        "saga_count": { "type": "integer" },
+        "by_status": {
+          "type": "object",
+          "required": ["CONFIRMED", "COMPENSATED", "COMPENSATING", "IN_PROGRESS", "AMBIGUOUS", "DELETED"]
+        },
+        "record_count": { "type": "integer" },
+        "records_applied": { "type": "integer" },
+        "records_discarded_by_reason": { "type": "object" },
+        "compaction_holes": { "type": "integer" }
+      }
+    }
+  }
+}
